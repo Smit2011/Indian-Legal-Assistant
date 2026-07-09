@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP - Indian Legal Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary:#0d1b2a; --bg-secondary:#1e3a5f;
+            --text-primary:#ffffff; --text-secondary:rgba(255,255,255,0.7); --text-muted:rgba(255,255,255,0.5);
+            --gold:#d4af37; --gold-dark:#b8962e; --error:#ef4444; --success:#10b981; --border:rgba(255,255,255,0.1);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#1e3a5f,#0d1b2a);min-height:100vh;color:var(--text-primary);display:flex;align-items:center;justify-content:center;padding:1rem;}
+        .card{width:100%;max-width:440px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:1.5rem;padding:2.5rem;backdrop-filter:blur(20px);box-shadow:0 35px 60px -15px rgba(0,0,0,0.5);}
+        .logo{text-align:center;margin-bottom:1.5rem;}
+        .logo h1{font-size:1.3rem;margin-top:0.5rem;}
+        .logo p{font-size:0.85rem;color:var(--text-secondary);margin-top:0.4rem;}
+        .email-badge{text-align:center;margin-bottom:1.5rem;padding:0.5rem 1rem;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);border-radius:0.5rem;font-size:0.85rem;color:var(--gold);}
+        .otp-container{display:flex;gap:0.6rem;justify-content:center;margin-bottom:1.5rem;}
+        .otp-box{width:50px;height:58px;text-align:center;font-size:1.5rem;font-weight:700;color:var(--gold);background:rgba(255,255,255,0.05);border:2px solid var(--border);border-radius:0.75rem;outline:none;transition:all .2s ease;caret-color:var(--gold);}
+        .otp-box:focus{border-color:var(--gold);background:rgba(255,255,255,0.08);box-shadow:0 0 0 3px rgba(212,175,55,0.15);}
+        .otp-box.error{border-color:var(--error);}
+        .otp-box.success{border-color:var(--success);}
+        .submit-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;border-radius:0.75rem;color:var(--bg-primary);font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s ease;}
+        .submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,175,55,0.3);}
+        .submit-btn:disabled{opacity:0.7;cursor:not-allowed;transform:none;}
+        .msg{border-radius:0.5rem;padding:0.75rem 1rem;font-size:0.85rem;margin-bottom:1rem;display:none;}
+        .msg.error{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:var(--error);}
+        .msg.success{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:var(--success);}
+        .msg.show{display:block;}
+        .resend-row{text-align:center;margin-top:1rem;font-size:0.85rem;color:var(--text-muted);}
+        .resend-row a{color:var(--gold);text-decoration:none;cursor:pointer;}
+        .resend-row a:hover{text-decoration:underline;}
+        .resend-row a.disabled{opacity:0.4;pointer-events:none;}
+        .timer{color:var(--gold);font-weight:600;}
+        .link{text-align:center;margin-top:1.25rem;}
+        .link a{color:var(--gold);font-size:0.85rem;text-decoration:none;}
+        .link a:hover{text-decoration:underline;}
+        .spinner{display:inline-block;width:18px;height:18px;border:2px solid transparent;border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite;margin-right:.5rem;vertical-align:middle;}
+        @keyframes spin{to{transform:rotate(360deg);}}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">
+            <svg width="50" height="50" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="46" stroke="#D4AF37" stroke-width="2" fill="none"/><circle cx="50" cy="50" r="35" stroke="#D4AF37" stroke-width="1.5" fill="rgba(212,175,55,0.08)"/><path d="M50 28L50 78" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/><path d="M38 78L62 78" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/><path d="M22 40L50 33L78 40" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="30" r="5" fill="#D4AF37"/><circle cx="50" cy="30" r="3" fill="#1a1a2e"/></svg>
+            <h1>Verify OTP</h1>
+            <p>Enter the 6-digit code sent to your email</p>
+        </div>
+
+        <div class="email-badge" id="emailBadge"></div>
+
+        <div class="msg error" id="errorMsg"></div>
+        <div class="msg success" id="successMsg"></div>
+
+        <form id="otpForm" onsubmit="handleVerify(event)">
+            <div class="otp-container" id="otpContainer">
+                <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" autofocus>
+                <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+            </div>
+            <button type="submit" class="submit-btn" id="verifyBtn">Verify OTP</button>
+        </form>
+
+        <div class="resend-row">
+            <span id="resendArea">
+                Didn't get a code? <a id="resendLink" class="disabled" onclick="handleResend()">Resend OTP</a>
+                <span class="timer" id="timerSpan"></span>
+            </span>
+        </div>
+
+        <div class="link"><a href="/forgot-password">Change email</a></div>
+    </div>
+
+    <script>
+        const API = window.location.origin;
+        const email = sessionStorage.getItem('reset_email');
+
+        // Guard: must have email
+        if (!email) window.location.href = '/forgot-password';
+
+        document.getElementById('emailBadge').textContent = email;
+
+        // --- OTP box logic ---
+        const boxes = document.querySelectorAll('.otp-box');
+        boxes.forEach((box, i) => {
+            box.addEventListener('input', (e) => {
+                const v = e.target.value.replace(/\D/g, '');
+                e.target.value = v;
+                if (v && i < boxes.length - 1) boxes[i + 1].focus();
+            });
+            box.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !box.value && i > 0) {
+                    boxes[i - 1].focus();
+                    boxes[i - 1].value = '';
+                }
+            });
+            // Paste support
+            box.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const data = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                data.split('').forEach((ch, idx) => {
+                    if (boxes[idx]) boxes[idx].value = ch;
+                });
+                const next = Math.min(data.length, boxes.length - 1);
+                boxes[next].focus();
+            });
+        });
+
+        function getOtp() {
+            return Array.from(boxes).map(b => b.value).join('');
+        }
+
+        // --- Messages ---
+        function showError(m) { const e=document.getElementById('errorMsg'); e.textContent=m; e.classList.add('show'); document.getElementById('successMsg').classList.remove('show'); boxes.forEach(b=>b.classList.add('error')); setTimeout(()=>boxes.forEach(b=>b.classList.remove('error')),1500); }
+        function showSuccess(m) { const e=document.getElementById('successMsg'); e.textContent=m; e.classList.add('show'); document.getElementById('errorMsg').classList.remove('show'); boxes.forEach(b=>b.classList.add('success')); }
+        function hideMsg() { document.getElementById('errorMsg').classList.remove('show'); document.getElementById('successMsg').classList.remove('show'); }
+
+        // --- Resend Countdown ---
+        let resendTimer = 60;
+        function startCountdown() {
+            const link = document.getElementById('resendLink');
+            const timer = document.getElementById('timerSpan');
+            link.classList.add('disabled');
+            resendTimer = 60;
+            timer.textContent = `(${resendTimer}s)`;
+            const interval = setInterval(() => {
+                resendTimer--;
+                timer.textContent = `(${resendTimer}s)`;
+                if (resendTimer <= 0) {
+                    clearInterval(interval);
+                    timer.textContent = '';
+                    link.classList.remove('disabled');
+                }
+            }, 1000);
+        }
+        startCountdown();
+
+        async function handleResend() {
+            hideMsg();
+            try {
+                const res = await fetch(`${API}/api/auth/forgot-password`, {
+                    method:'POST', headers:{'Content-Type':'application/json'},
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                if (res.status === 429) {
+                    showError(data.detail || 'Too many requests.');
+                } else {
+                    showSuccess('A new OTP has been sent.');
+                    // Clear boxes
+                    boxes.forEach(b => b.value = '');
+                    boxes[0].focus();
+                    startCountdown();
+                }
+            } catch { showError('Connection error.'); }
+        }
+
+        // --- Verify ---
+        async function handleVerify(e) {
+            e.preventDefault();
+            hideMsg();
+            const otp = getOtp();
+            if (otp.length !== 6) { showError('Please enter all 6 digits'); return; }
+
+            const btn = document.getElementById('verifyBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Verifying...';
+
+            try {
+                const res = await fetch(`${API}/api/auth/verify-otp`, {
+                    method:'POST', headers:{'Content-Type':'application/json'},
+                    body: JSON.stringify({ email, otp })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    showSuccess('OTP verified! Redirecting...');
+                    sessionStorage.setItem('otp_verified', 'true');
+                    setTimeout(() => window.location.href = '/reset-password', 1200);
+                } else {
+                    showError(data.detail || 'Verification failed.');
+                }
+            } catch { showError('Connection error.'); }
+            finally { btn.disabled = false; btn.textContent = 'Verify OTP'; }
+        }
+    </script>
+</body>
+</html>

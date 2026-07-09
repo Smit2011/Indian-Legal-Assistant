@@ -1,0 +1,29 @@
+# Core ML/AI Dependencies
+sentence-transformers>=2.2.2
+chromadb>=0.4.22
+ollama>=0.1.6
+
+# Web Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# OpenAI Whisper API
+openai>=1.0.0
+
+# Utilities
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# Data Processing
+numpy>=1.24.0
+
+# PDF Generation
+reportlab>=4.0.0
+
+# PDF Text Extraction
+PyPDF2>=3.0.0
+
+# MySQL Database
+mysql-connector-python>=8.2.0

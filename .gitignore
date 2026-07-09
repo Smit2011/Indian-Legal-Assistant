@@ -1,0 +1,32 @@
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+ipc-llama-rag/venv/
+ipc-llama-rag/.venv/
+
+# Local environment files
+.env
+ipc-llama-rag/.env
+
+# Build and test artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# App-generated data
+ipc-llama-rag/vector_db/
+ipc-llama-rag/chroma_db/
+ipc-llama-rag/*.db
+ipc-llama-rag/*.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db

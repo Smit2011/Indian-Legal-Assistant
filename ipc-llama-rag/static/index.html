@@ -1,0 +1,3175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Legal Assistant | AI-Powered Legal Information System</title>
+    <meta name="description"
+        content="Get instant answers to your legal questions about Indian laws. Our AI-powered system provides simplified explanations of IPC, CrPC, CPC, and more.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+
+    <style>
+        :root {
+            /* Premium Color Palette */
+            --primary-gradient: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+            --accent-gradient: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+
+            /* Colors */
+            --primary-dark: #0d1b2a;
+            --primary-navy: #1e3a5f;
+            --primary-blue: #2d5a87;
+            --gold: #d4af37;
+            --gold-light: #f4d03f;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --recording: #ef4444;
+
+            /* Shadows */
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 35px 60px -15px rgba(0, 0, 0, 0.5);
+            --glow-gold: 0 0 40px rgba(212, 175, 55, 0.3);
+
+            /* Transitions */
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(45, 90, 135, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(2%, 2%) rotate(1deg);
+            }
+
+            50% {
+                transform: translate(-1%, 3%) rotate(-1deg);
+            }
+
+            75% {
+                transform: translate(3%, -2%) rotate(0.5deg);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Auth Bar */
+        .auth-bar {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 100;
+        }
+
+        .auth-login-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 2rem;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .auth-login-btn:hover {
+            background: var(--gold);
+            color: var(--bg-primary);
+        }
+
+        .auth-logged-in {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--bg-primary);
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .auth-logout-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.4rem 0.75rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .auth-logout-btn:hover {
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 2rem 0 3rem;
+            position: relative;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Main Search Section */
+        .search-section {
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            width: 100%;
+        }
+
+        .search-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .search-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Input Row - contains input field and Ask button */
+        .input-wrapper {
+            display: flex;
+            align-items: stretch;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        /* Container for input + mic button */
+        .input-container {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.25rem 1.5rem;
+            padding-right: 60px;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--glass-border);
+            border-radius: 1rem;
+            color: var(--text-primary);
+            transition: all var(--transition-normal);
+            font-family: inherit;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Voice Input Button - Positioned inside input container */
+        .voice-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+            z-index: 2;
+        }
+
+        .voice-btn:hover {
+            background: rgba(212, 175, 55, 0.3);
+            color: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .voice-btn.recording {
+            background: var(--recording);
+            border-color: var(--recording);
+            color: white;
+            animation: pulse-recording 1s infinite;
+        }
+
+        @keyframes pulse-recording {
+
+            0%,
+            100% {
+                transform: translateY(-50%) scale(1);
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+            }
+
+            50% {
+                transform: translateY(-50%) scale(1.08);
+                box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+            }
+        }
+
+        .voice-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Ask Button */
+        .search-btn {
+            padding: 1rem 1.75rem;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 0.85rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 100px;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.02);
+            box-shadow: var(--glow-gold);
+        }
+
+        .search-btn:active {
+            transform: scale(0.98);
+        }
+
+        .search-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Voice Status */
+        .voice-status {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--recording);
+        }
+
+        .voice-status.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .voice-status .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--recording);
+            border-radius: 50%;
+            animation: pulse-recording 1s infinite;
+        }
+
+        /* Filter Section */
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .filter-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .filter-select {
+            padding: 0.5rem 0.75rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            cursor: pointer;
+            min-width: 120px;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .filter-select option {
+            background: var(--primary-dark);
+            color: var(--text-primary);
+        }
+
+        /* Auto-detect Badge */
+        .auto-detect-badge {
+            padding: 0.25rem 0.5rem;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 0.25rem;
+            font-size: 0.7rem;
+            color: var(--success);
+            white-space: nowrap;
+        }
+
+        /* Toggle Switch */
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+
+        .toggle-switch.active {
+            background: var(--gold);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            transition: all var(--transition-fast);
+        }
+
+        .toggle-switch.active::after {
+            left: 22px;
+        }
+
+        /* Example Queries */
+        .examples-section {
+            margin-top: 1.25rem;
+        }
+
+        .examples-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .examples-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .example-chip {
+            padding: 0.4rem 0.8rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            color: var(--gold-light);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .example-chip:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* Results Section */
+        .results-section {
+            max-width: 900px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            flex-wrap: wrap;
+        }
+
+        .result-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .action-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            border-color: var(--gold);
+        }
+
+        .action-btn.speak-btn {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: var(--success);
+        }
+
+        .action-btn.speak-btn:hover {
+            background: rgba(16, 185, 129, 0.25);
+        }
+
+        .action-btn.speak-btn.speaking {
+            background: var(--success);
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        .action-btn.pdf-btn {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.3);
+            color: var(--gold-light);
+        }
+
+        .action-btn.pdf-btn:hover {
+            background: rgba(212, 175, 55, 0.25);
+        }
+
+        .answer-content {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .answer-content p {
+            margin-bottom: 1rem;
+        }
+
+        .answer-content strong {
+            color: var(--text-primary);
+        }
+
+        /* Language Badge */
+        .language-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            color: var(--gold-light);
+        }
+
+        /* Sources Section */
+        .sources-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .sources-title {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .source-card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            transition: all var(--transition-fast);
+        }
+
+        .source-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .source-act {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--accent-gradient);
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .source-section {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .source-title {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .source-relevance {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Loading State */
+        .loading-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem;
+            gap: 1rem;
+        }
+
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--glass-border);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Acts Grid */
+        .acts-section {
+            margin-top: 3rem;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .acts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        .act-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 1.5rem 1rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 140px;
+        }
+
+        .act-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-lg), 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .act-icon {
+            width: 42px;
+            height: 42px;
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .act-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .act-short {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.35rem;
+        }
+
+        .act-name {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .disclaimer {
+            max-width: 600px;
+            margin: 0 auto 1rem;
+            padding: 0.75rem;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--warning);
+        }
+
+        /* Responsive - Tablet */
+        @media (max-width: 900px) {
+            .search-section {
+                max-width: 100%;
+            }
+
+            .filter-row {
+                gap: 0.75rem;
+            }
+        }
+
+        /* Responsive - Mobile */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .search-card {
+                padding: 1.25rem;
+            }
+
+            /* Stack input and button vertically on mobile */
+            .input-wrapper {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .input-container {
+                width: 100%;
+            }
+
+            .search-input {
+                width: 100%;
+                padding: 1rem 1.25rem;
+                padding-right: 55px;
+                font-size: 1rem;
+            }
+
+            .voice-btn {
+                right: 10px;
+                width: 36px;
+                height: 36px;
+            }
+
+            .voice-btn svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .search-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 0.9rem 1.5rem;
+            }
+
+            /* Filter row on mobile */
+            .filter-row {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                align-items: center;
+            }
+
+            .filter-group {
+                flex: 1 1 auto;
+                min-width: fit-content;
+            }
+
+            .filter-select {
+                min-width: 100px;
+                flex: 1;
+            }
+
+            .toggle-group {
+                flex: 0 0 auto;
+            }
+
+            .sources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .acts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .result-actions {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .examples-grid {
+                gap: 0.4rem;
+            }
+
+            .example-chip {
+                font-size: 0.7rem;
+                padding: 0.35rem 0.6rem;
+            }
+        }
+
+        /* Responsive - Small Mobile */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .tagline {
+                font-size: 0.9rem;
+            }
+
+            .badge {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.75rem;
+            }
+
+            .filter-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .filter-select {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .toggle-group {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .acts-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .act-card {
+                padding: 1.25rem 0.75rem;
+                min-height: 120px;
+            }
+
+            .act-icon {
+                width: 36px;
+                height: 36px;
+            }
+        }
+
+        /* History Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(10, 20, 35, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .sidebar-header {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 0.5rem;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-close:hover {
+            color: var(--text-primary);
+            border-color: var(--text-secondary);
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.75rem;
+        }
+
+        .sidebar-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar-content::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 4px;
+        }
+
+        .sidebar-user {
+            padding: 1rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-user .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold) 0%, #b8962e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            flex-shrink: 0;
+        }
+
+        .sidebar-user-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sidebar-user-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-user-email {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-logout-btn {
+            padding: 0.4rem 0.6rem;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            border-radius: 0.4rem;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logout-btn:hover {
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        .sidebar-history-item {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-history-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .sidebar-history-item .hist-question {
+            font-size: 0.82rem;
+            color: var(--text-primary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .sidebar-history-item .hist-meta {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .sidebar-empty, .sidebar-loading {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .sidebar-toggle {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 199;
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 199;
+            display: none;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* History Section - hide the old inline one */
+        .history-section {
+            display: none !important;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.5rem;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--error);
+        }
+
+        .status-indicator.ready {
+            background: var(--success);
+        }
+
+        /* Speech Not Supported Warning */
+        .speech-warning {
+            display: none;
+            padding: 0.75rem 1rem;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--warning);
+            margin-bottom: 1rem;
+        }
+
+        .speech-warning.show {
+            display: block;
+        }
+
+        /* ── PDF Upload Button ── */
+        .pdf-upload-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 0.75rem;
+            background: rgba(212,175,55,0.12);
+            border: 1.5px solid rgba(212,175,55,0.25);
+            color: var(--gold-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .pdf-upload-btn:hover {
+            background: rgba(212,175,55,0.25);
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: scale(1.05);
+        }
+        .pdf-upload-btn svg { width: 20px; height: 20px; }
+
+        /* ── PDF Upload Modal / Overlay ── */
+        .pdf-overlay {
+            position: fixed; inset: 0;
+            background: rgba(13,27,42,0.92);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .pdf-overlay.active { display: flex; }
+        .pdf-modal {
+            width: 100%; max-width: 560px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            animation: popIn 0.3s ease;
+        }
+        @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .pdf-modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .pdf-modal-header h2 { font-size: 1.2rem; color: var(--gold); margin: 0; }
+        .pdf-close-btn {
+            background: none; border: none; color: var(--text-muted);
+            cursor: pointer; font-size: 1.5rem; line-height: 1;
+        }
+        .pdf-close-btn:hover { color: var(--text-primary); }
+        .pdf-drop-zone {
+            border: 2px dashed rgba(212,175,55,0.3);
+            border-radius: 1rem;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1.25rem;
+        }
+        .pdf-drop-zone:hover, .pdf-drop-zone.dragover {
+            border-color: var(--gold);
+            background: rgba(212,175,55,0.06);
+        }
+        .pdf-drop-zone svg {
+            width: 48px; height: 48px;
+            color: var(--gold); margin-bottom: 0.75rem; opacity: 0.7;
+        }
+        .pdf-drop-zone p { color: var(--text-secondary); font-size: 0.9rem; margin: 0.3rem 0; }
+        .pdf-drop-zone .browse-link { color: var(--gold); text-decoration: underline; cursor: pointer; }
+        .pdf-file-info {
+            display: none; align-items: center; gap: 0.75rem;
+            padding: 0.75rem 1rem; background: rgba(212,175,55,0.08);
+            border: 1px solid rgba(212,175,55,0.2); border-radius: 0.75rem;
+            margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-secondary);
+        }
+        .pdf-file-info.show { display: flex; }
+        .pdf-file-info .file-name { flex: 1; color: var(--text-primary); font-weight: 500; }
+        .pdf-file-info .file-remove { background: none; border: none; color: var(--error); cursor: pointer; font-size: 1.1rem; }
+        .pdf-question-input {
+            width: 100%; padding: 0.875rem 1rem;
+            background: rgba(0,0,0,0.2); border: 1.5px solid var(--glass-border);
+            border-radius: 0.75rem; color: var(--text-primary); font-size: 0.95rem;
+            font-family: inherit; margin-bottom: 1.25rem;
+        }
+        .pdf-question-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.1); }
+        .pdf-question-input::placeholder { color: var(--text-muted); }
+        .pdf-submit-btn {
+            width: 100%; padding: 1rem;
+            background: var(--accent-gradient);
+            border: none; border-radius: 0.75rem; color: var(--primary-dark);
+            font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+        }
+        .pdf-submit-btn:hover { transform: translateY(-2px); box-shadow: var(--glow-gold); }
+        .pdf-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .pdf-result-area {
+            margin-top: 1.25rem; display: none;
+            max-height: 300px; overflow-y: auto;
+            padding: 1rem; background: rgba(0,0,0,0.15);
+            border-radius: 0.75rem; border: 1px solid var(--glass-border);
+        }
+        .pdf-result-area.show { display: block; }
+        .pdf-result-area h3 { color: var(--gold); font-size: 0.95rem; margin: 0 0 0.5rem; }
+        .pdf-result-area p, .pdf-result-area li { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+        .pdf-progress {
+            display: none; align-items: center; gap: 0.75rem;
+            margin-bottom: 1rem; padding: 0.75rem 1rem;
+            background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);
+            border-radius: 0.75rem; font-size: 0.85rem; color: var(--success);
+        }
+        .pdf-progress.show { display: flex; }
+        .pdf-progress .spinner {
+            width: 18px; height: 18px; border: 2px solid transparent;
+            border-top-color: var(--success); border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- History Sidebar -->
+    <aside class="sidebar" id="historySidebar">
+        <div class="sidebar-header">
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                History
+            </h3>
+            <button class="sidebar-close" onclick="toggleSidebar()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="sidebar-content" id="sidebarHistoryContent">
+            <div class="sidebar-loading" id="sidebarLoading" style="display:none;">
+                <div class="loader" style="width:20px;height:20px;margin:0 auto 0.5rem;"></div>
+                Loading...
+            </div>
+            <div class="sidebar-empty" id="sidebarEmpty" style="display:none;">
+                No history yet.<br>Ask a question to get started!
+            </div>
+        </div>
+        <div class="sidebar-user" id="sidebarUser">
+            <div class="user-avatar" id="sidebarAvatar">U</div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-name" id="sidebarUserName">User</div>
+                <div class="sidebar-user-email" id="sidebarUserEmail">user@email.com</div>
+            </div>
+            <button class="sidebar-logout-btn" onclick="handleLogout()">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Toggle Button -->
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="History">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+    </button>
+
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="status-indicator" id="statusIndicator"></div>
+        <span id="statusText">Checking status...</span>
+    </div>
+
+    <div class="container">
+        <!-- User Auth Bar -->
+        <div class="auth-bar" id="authBar">
+            <div class="auth-guest" id="authGuest">
+                <a href="/login" class="auth-login-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                        <polyline points="10 17 15 12 10 7" />
+                        <line x1="15" y1="12" x2="3" y2="12" />
+                    </svg>
+                    Sign In
+                </a>
+            </div>
+            <div class="auth-logged-in" id="authLoggedIn" style="display: none;">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span class="user-name" id="userName">User</span>
+                </div>
+                <button class="auth-logout-btn" onclick="handleLogout()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="logo-icon">
+                    <!-- Indian Legal Assistant Logo - Scales with Ashoka-inspired Emblem -->
+                    <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Outer decorative ring -->
+                        <circle cx="50" cy="50" r="46" stroke="#D4AF37" stroke-width="2" fill="none" />
+                        <circle cx="50" cy="50" r="42" stroke="#D4AF37" stroke-width="1" fill="none" opacity="0.5" />
+
+                        <!-- Ashoka Chakra inspired spokes (24 spokes simplified to 12) -->
+                        <g stroke="#D4AF37" stroke-width="0.8" opacity="0.4">
+                            <line x1="50" y1="8" x2="50" y2="16" />
+                            <line x1="50" y1="84" x2="50" y2="92" />
+                            <line x1="8" y1="50" x2="16" y2="50" />
+                            <line x1="84" y1="50" x2="92" y2="50" />
+                            <line x1="20.3" y1="20.3" x2="25.9" y2="25.9" />
+                            <line x1="74.1" y1="74.1" x2="79.7" y2="79.7" />
+                            <line x1="79.7" y1="20.3" x2="74.1" y2="25.9" />
+                            <line x1="25.9" y1="74.1" x2="20.3" y2="79.7" />
+                        </g>
+
+                        <!-- Inner circle for emblem -->
+                        <circle cx="50" cy="50" r="35" stroke="#D4AF37" stroke-width="1.5"
+                            fill="rgba(212, 175, 55, 0.08)" />
+
+                        <!-- Central Pillar/Stand -->
+                        <path d="M50 28 L50 78" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" />
+
+                        <!-- Base of scales -->
+                        <path d="M38 78 L62 78" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" />
+                        <path d="M34 82 L66 82" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" />
+
+                        <!-- Balance beam -->
+                        <path d="M22 40 L50 33 L78 40" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+
+                        <!-- Left scale pan -->
+                        <path d="M22 40 L18 54" stroke="#D4AF37" stroke-width="2" />
+                        <path d="M18 54 C18 60 22 64 28 64 C34 64 38 60 38 54 L34 40" stroke="#D4AF37" stroke-width="2"
+                            fill="none" />
+                        <ellipse cx="28" cy="54" rx="10" ry="3" fill="none" stroke="#D4AF37" stroke-width="1.5" />
+
+                        <!-- Right scale pan -->
+                        <path d="M78 40 L82 54" stroke="#D4AF37" stroke-width="2" />
+                        <path d="M82 54 C82 60 78 64 72 64 C66 64 62 60 62 54 L66 40" stroke="#D4AF37" stroke-width="2"
+                            fill="none" />
+                        <ellipse cx="72" cy="54" rx="10" ry="3" fill="none" stroke="#D4AF37" stroke-width="1.5" />
+
+                        <!-- Central ornament/top -->
+                        <circle cx="50" cy="30" r="5" fill="#D4AF37" />
+                        <circle cx="50" cy="30" r="3" fill="#1a1a2e" />
+
+                        <!-- Small decorative dots -->
+                        <circle cx="50" cy="18" r="2" fill="#D4AF37" />
+                        <circle cx="28" cy="72" r="1.5" fill="#D4AF37" opacity="0.6" />
+                        <circle cx="72" cy="72" r="1.5" fill="#D4AF37" opacity="0.6" />
+                    </svg>
+                </span>
+            </div>
+            <h1>Indian Legal Assistant</h1>
+            <p class="tagline">AI-Powered Legal Information for Everyone</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-card">
+                <!-- Speech Warning -->
+                <div class="speech-warning" id="speechWarning">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="margin-right: 6px; vertical-align: middle;">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    Speech recognition is not supported in your browser. Please use Chrome, Edge, or Safari for voice
+                    features.
+                </div>
+
+                <form class="search-form" id="searchForm">
+                    <div class="input-wrapper">
+                        <div class="input-container">
+                            <input type="text" class="search-input" id="questionInput"
+                                placeholder="Ask your legal question in English, हिंदी, or ગુજરાતી..."
+                                autocomplete="off">
+                            <button type="button" class="voice-btn" id="voiceBtn" onclick="toggleVoiceInput()"
+                                title="Click to speak">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                    <line x1="12" y1="19" x2="12" y2="23" />
+                                    <line x1="8" y1="23" x2="16" y2="23" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button type="submit" class="search-btn" id="submitBtn">
+                            <span>Ask</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                        <button type="button" class="pdf-upload-btn" id="pdfUploadBtn" onclick="openPdfModal()" title="Upload Legal PDF">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="12" y1="18" x2="12" y2="12"/>
+                                <line x1="9" y1="15" x2="12" y2="12"/>
+                                <line x1="15" y1="15" x2="12" y2="12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Voice Status -->
+                    <div class="voice-status" id="voiceStatus">
+                        <div class="pulse-dot"></div>
+                        <span id="voiceStatusText">Listening... Speak now</span>
+                    </div>
+
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <span class="filter-label">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                                </svg>
+                                Act:
+                            </span>
+                            <select class="filter-select" id="actFilter">
+                                <option value="">All Acts</option>
+                                <option value="ipc">IPC</option>
+                                <option value="crpc">CrPC</option>
+                                <option value="cpc">CPC</option>
+                                <option value="iea">IEA</option>
+                                <option value="hma">HMA</option>
+                                <option value="ida">IDA</option>
+                                <option value="nia">NIA</option>
+                                <option value="mva">MVA</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <span class="filter-label">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="2" y1="12" x2="22" y2="12" />
+                                    <path
+                                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                                </svg>
+                                Language:
+                            </span>
+                            <select class="filter-select" id="languageSelect">
+                                <option value="auto">Auto-detect</option>
+                                <option value="english">English</option>
+                                <option value="hindi">हिंदी (Hindi)</option>
+                                <option value="gujarati">ગુજરાતી (Gujarati)</option>
+                            </select>
+                            <span class="auto-detect-badge" id="detectedLangBadge"
+                                style="display: none;">Detected</span>
+                        </div>
+
+                        <div class="toggle-group">
+                            <span class="filter-label">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                    <polyline points="10 9 9 9 8 9" />
+                                </svg>
+                                Summary:
+                            </span>
+                            <div class="toggle-switch" id="summarizeToggle" onclick="toggleSummarize()"></div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="examples-section">
+                    <p class="examples-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="16" x2="12" y2="12" />
+                            <line x1="12" y1="8" x2="12.01" y2="8" />
+                        </svg>
+                        Try asking (click or speak):
+                    </p>
+                    <div class="examples-grid" id="examplesGrid">
+                        <span class="example-chip"
+                            onclick="askQuestion('What is the punishment for murder?')">Punishment for murder</span>
+                        <span class="example-chip" onclick="askQuestion('तलाक के लिए क्या आधार हैं?')">तलाक के आधार
+                            (Hindi)</span>
+                        <span class="example-chip" onclick="askQuestion('ચોરીની સજા શું છે?')">ચોરીની સજા
+                            (Gujarati)</span>
+                        <span class="example-chip" onclick="askQuestion('What is anticipatory bail?')">Anticipatory
+                            bail</span>
+                        <span class="example-chip" onclick="askQuestion('चेक बाउंस की सजा क्या है?')">चेक बाउंस
+                            (Hindi)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Query History Section (for logged-in users) -->
+        <section class="history-section" id="historySection" style="display: none;">
+            <h3 class="section-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    style="margin-right: 8px; vertical-align: middle;">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                </svg>
+                Your Query History
+            </h3>
+            <div class="history-grid" id="historyGrid">
+                <!-- History items will be loaded here -->
+            </div>
+            <div class="history-loading" id="historyLoading" style="display: none;">
+                <div class="loader" style="width: 24px; height: 24px;"></div>
+                <span>Loading history...</span>
+            </div>
+            <div class="history-empty" id="historyEmpty" style="display: none;">
+                <p>No query history yet. Ask a question to get started!</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection">
+            <div class="result-card">
+                <div class="result-header">
+                    <h2>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="vertical-align: middle; margin-right: 6px;">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                        Answer
+                        <span class="language-badge" id="languageBadge">English</span>
+                    </h2>
+                    <div class="result-actions">
+                        <button class="action-btn speak-btn" onclick="speakAnswer()" id="speakBtn"
+                            title="Listen to answer">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                            </svg>
+                            Listen
+                        </button>
+                        <button class="action-btn" onclick="stopSpeaking()" id="stopSpeakBtn" style="display: none;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="6" y="6" width="12" height="12" rx="2" />
+                            </svg>
+                            Stop
+                        </button>
+                        <button class="action-btn" onclick="copyAnswer()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg>
+                            Copy
+                        </button>
+                        <button class="action-btn" onclick="summarizeAnswer()" id="summarizeBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="21" y1="10" x2="3" y2="10" />
+                                <line x1="21" y1="6" x2="3" y2="6" />
+                                <line x1="21" y1="14" x2="3" y2="14" />
+                                <line x1="21" y1="18" x2="3" y2="18" />
+                            </svg>
+                            Summarize
+                        </button>
+                        <button class="action-btn pdf-btn" onclick="downloadPDF()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="12" y1="18" x2="12" y2="12" />
+                                <polyline points="9 15 12 18 15 15" />
+                            </svg>
+                            PDF
+                        </button>
+                    </div>
+                </div>
+                <div class="answer-content" id="answerContent">
+                    <!-- Answer will be displayed here -->
+                </div>
+
+                <div class="sources-section" id="sourcesSection">
+                    <p class="sources-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                        Sources Referenced
+                    </p>
+                    <div class="sources-grid" id="sourcesGrid">
+                        <!-- Sources will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acts Section -->
+        <section class="acts-section">
+            <h2 class="section-title">Available Legal Acts</h2>
+            <div class="acts-grid">
+                <!-- Row 1 -->
+                <div class="act-card" onclick="filterByAct('ipc')">
+                    <div class="act-icon">
+                        <!-- Scales of Justice - Criminal Law -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 4L32 56" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" />
+                            <path d="M24 56H40" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" />
+                            <path d="M8 20L32 12L56 20" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M8 20L4 36C4 40 8 44 14 44C20 44 24 40 24 36L20 20" stroke="#D4AF37"
+                                stroke-width="2.5" fill="none" />
+                            <path d="M44 20L40 36C40 40 44 44 50 44C56 44 60 40 60 36L56 20" stroke="#D4AF37"
+                                stroke-width="2.5" fill="none" />
+                            <circle cx="32" cy="10" r="4" fill="#D4AF37" />
+                        </svg>
+                    </div>
+                    <div class="act-short">IPC</div>
+                    <div class="act-name">Indian Penal Code, 1860</div>
+                </div>
+                <div class="act-card" onclick="filterByAct('crpc')">
+                    <div class="act-icon">
+                        <!-- Gavel - Criminal Procedure -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="8" y="52" width="48" height="6" rx="2" fill="#D4AF37" />
+                            <path d="M24 52V44H40V52" stroke="#D4AF37" stroke-width="2" />
+                            <rect x="20" y="38" width="24" height="8" rx="2" fill="#D4AF37" />
+                            <path d="M16 20L28 32L38 22L26 10L16 20Z" fill="#D4AF37" />
+                            <path d="M38 22L50 10" stroke="#D4AF37" stroke-width="6" stroke-linecap="round" />
+                            <path d="M10 28L22 16" stroke="#D4AF37" stroke-width="6" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="act-short">CrPC</div>
+                    <div class="act-name">Criminal Procedure Code, 1973</div>
+                </div>
+                <div class="act-card" onclick="filterByAct('cpc')">
+                    <div class="act-icon">
+                        <!-- Court Building - Civil Procedure -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 4L4 20H60L32 4Z" fill="#D4AF37" />
+                            <rect x="4" y="20" width="56" height="4" fill="#D4AF37" />
+                            <rect x="8" y="24" width="8" height="28" fill="#D4AF37" />
+                            <rect x="20" y="24" width="8" height="28" fill="#D4AF37" />
+                            <rect x="36" y="24" width="8" height="28" fill="#D4AF37" />
+                            <rect x="48" y="24" width="8" height="28" fill="#D4AF37" />
+                            <rect x="4" y="52" width="56" height="6" rx="1" fill="#D4AF37" />
+                            <circle cx="32" cy="14" r="3" fill="#1a1a2e" />
+                        </svg>
+                    </div>
+                    <div class="act-short">CPC</div>
+                    <div class="act-name">Civil Procedure Code, 1908</div>
+                </div>
+                <div class="act-card" onclick="filterByAct('iea')">
+                    <div class="act-icon">
+                        <!-- Document with Seal - Evidence Act -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 8H40L52 20V56H12V8Z" fill="none" stroke="#D4AF37" stroke-width="3" />
+                            <path d="M40 8V20H52" stroke="#D4AF37" stroke-width="3" />
+                            <line x1="20" y1="28" x2="44" y2="28" stroke="#D4AF37" stroke-width="2" />
+                            <line x1="20" y1="36" x2="44" y2="36" stroke="#D4AF37" stroke-width="2" />
+                            <line x1="20" y1="44" x2="36" y2="44" stroke="#D4AF37" stroke-width="2" />
+                            <circle cx="42" cy="48" r="6" fill="#D4AF37" />
+                            <path d="M42 45V51M39 48H45" stroke="#1a1a2e" stroke-width="1.5" />
+                        </svg>
+                    </div>
+                    <div class="act-short">IEA</div>
+                    <div class="act-name">Indian Evidence Act, 1872</div>
+                </div>
+                <!-- Row 2 -->
+                <div class="act-card" onclick="filterByAct('hma')">
+                    <div class="act-icon">
+                        <!-- Wedding Rings/Mangalsutra - Marriage Act -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="36" r="14" stroke="#D4AF37" stroke-width="3" fill="none" />
+                            <circle cx="40" cy="36" r="14" stroke="#D4AF37" stroke-width="3" fill="none" />
+                            <path d="M32 8L28 16H36L32 8Z" fill="#D4AF37" />
+                            <circle cx="32" cy="20" r="3" fill="#D4AF37" />
+                            <path d="M29 20C29 20 24 24 24 28" stroke="#D4AF37" stroke-width="2" />
+                            <path d="M35 20C35 20 40 24 40 28" stroke="#D4AF37" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="act-short">HMA</div>
+                    <div class="act-name">Hindu Marriage Act, 1955</div>
+                </div>
+                <div class="act-card" onclick="filterByAct('ida')">
+                    <div class="act-icon">
+                        <!-- Broken Chain/Document - Divorce Act -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 8H38L50 20V56H14V8Z" fill="none" stroke="#D4AF37" stroke-width="3" />
+                            <path d="M38 8V20H50" stroke="#D4AF37" stroke-width="3" />
+                            <path d="M24 32L40 32" stroke="#D4AF37" stroke-width="3" stroke-dasharray="4 3" />
+                            <path d="M20 40L28 32L20 24" stroke="#D4AF37" stroke-width="2.5" fill="none" />
+                            <path d="M44 24L36 32L44 40" stroke="#D4AF37" stroke-width="2.5" fill="none" />
+                        </svg>
+                    </div>
+                    <div class="act-short">IDA</div>
+                    <div class="act-name">Indian Divorce Act, 1869</div>
+                </div>
+                <div class="act-card" onclick="filterByAct('nia')">
+                    <div class="act-icon">
+                        <!-- Cheque/Bank Note - Negotiable Instruments -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="16" width="52" height="32" rx="3" stroke="#D4AF37" stroke-width="3"
+                                fill="none" />
+                            <line x1="14" y1="28" x2="36" y2="28" stroke="#D4AF37" stroke-width="2" />
+                            <line x1="14" y1="36" x2="28" y2="36" stroke="#D4AF37" stroke-width="2" />
+                            <path d="M40 36H50" stroke="#D4AF37" stroke-width="2" stroke-dasharray="2 2" />
+                            <text x="44" y="44" fill="#D4AF37" font-size="8" font-family="serif">₹</text>
+                            <circle cx="50" cy="26" r="4" stroke="#D4AF37" stroke-width="1.5" fill="none" />
+                        </svg>
+                    </div>
+                    <div class="act-short">NIA</div>
+                    <div class="act-name">Negotiable Instruments Act, 1881</div>
+                </div>
+                <div class="act-card" onclick="filterByAct('mva')">
+                    <div class="act-icon">
+                        <!-- Vehicle with License - Motor Vehicles Act -->
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 36L12 24H52L56 36" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" />
+                            <rect x="6" y="36" width="52" height="14" rx="3" stroke="#D4AF37" stroke-width="3"
+                                fill="none" />
+                            <circle cx="18" cy="50" r="6" stroke="#D4AF37" stroke-width="3" fill="none" />
+                            <circle cx="46" cy="50" r="6" stroke="#D4AF37" stroke-width="3" fill="none" />
+                            <rect x="24" y="40" width="16" height="6" rx="1" fill="#D4AF37" />
+                            <path d="M20 28H44" stroke="#D4AF37" stroke-width="2" />
+                            <rect x="24" y="12" width="16" height="10" rx="2" stroke="#D4AF37" stroke-width="2"
+                                fill="none" />
+                            <text x="27" y="20" fill="#D4AF37" font-size="6" font-family="sans-serif">DL</text>
+                        </svg>
+                    </div>
+                    <div class="act-short">MVA</div>
+                    <div class="act-name">Motor Vehicles Act, 1988</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="disclaimer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    style="vertical-align: middle; margin-right: 4px;">
+                    <path
+                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <strong>Disclaimer:</strong> This system provides legal <em>information</em>, not legal
+                <em>advice</em>.
+                For specific legal matters, please consult a qualified legal professional.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE = window.location.origin;
+
+        // DOM Elements
+        const searchForm = document.getElementById('searchForm');
+        const questionInput = document.getElementById('questionInput');
+        const actFilter = document.getElementById('actFilter');
+        const languageSelect = document.getElementById('languageSelect');
+        const summarizeToggle = document.getElementById('summarizeToggle');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultsSection = document.getElementById('resultsSection');
+        const answerContent = document.getElementById('answerContent');
+        const sourcesGrid = document.getElementById('sourcesGrid');
+        const languageBadge = document.getElementById('languageBadge');
+        const statusIndicator = document.getElementById('statusIndicator');
+        const statusText = document.getElementById('statusText');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const voiceStatus = document.getElementById('voiceStatus');
+        const voiceStatusText = document.getElementById('voiceStatusText');
+        const speakBtn = document.getElementById('speakBtn');
+        const stopSpeakBtn = document.getElementById('stopSpeakBtn');
+        const detectedLangBadge = document.getElementById('detectedLangBadge');
+        const speechWarning = document.getElementById('speechWarning');
+
+        // State
+        let currentAnswer = '';
+        let currentQuestion = '';
+        let currentSources = [];
+        let currentLanguage = 'english';
+        let currentSummarized = false;
+        let isLoading = false;
+        let summarizeMode = false;
+        let isRecording = false;
+        let isSpeaking = false;
+        let recognition = null;
+        let synthesis = window.speechSynthesis;
+        let currentUser = null;
+        let authToken = null;
+
+        // Language codes for Speech API
+        const SPEECH_LANG_CODES = {
+            'english': 'en-IN',
+            'hindi': 'hi-IN',
+            'gujarati': 'gu-IN',
+            'auto': 'en-IN' // Default for auto
+        };
+
+        // Language detection patterns
+        const LANG_PATTERNS = {
+            hindi: /[\u0900-\u097F]/,      // Devanagari script
+            gujarati: /[\u0A80-\u0AFF]/,   // Gujarati script
+        };
+
+        // Initialize Speech Recognition
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = true;
+                recognition.maxAlternatives = 1;
+
+                recognition.onstart = () => {
+                    isRecording = true;
+                    voiceBtn.classList.add('recording');
+                    voiceStatus.classList.add('active');
+                    voiceStatusText.textContent = 'Listening... Speak now';
+                };
+
+                recognition.onresult = (event) => {
+                    let transcript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        transcript += event.results[i][0].transcript;
+                    }
+                    questionInput.value = transcript;
+
+                    // Auto-detect language from transcript
+                    if (languageSelect.value === 'auto') {
+                        const detected = detectLanguage(transcript);
+                        detectedLangBadge.style.display = 'inline-block';
+                        detectedLangBadge.textContent = `Detected: ${detected}`;
+                    }
+                };
+
+                recognition.onend = () => {
+                    isRecording = false;
+                    voiceBtn.classList.remove('recording');
+                    voiceStatus.classList.remove('active');
+
+                    // Auto-submit if we have text
+                    if (questionInput.value.trim()) {
+                        setTimeout(() => submitQuery(), 500);
+                    }
+                };
+
+                recognition.onerror = (event) => {
+                    console.error('Speech recognition error:', event.error);
+                    isRecording = false;
+                    voiceBtn.classList.remove('recording');
+                    voiceStatus.classList.remove('active');
+
+                    if (event.error === 'no-speech') {
+                        showToast('No speech detected. Try again.');
+                    } else if (event.error === 'not-allowed') {
+                        showToast('Microphone access denied.');
+                    }
+                };
+            } else {
+                // Browser doesn't support Web Speech API, we'll use API transcription only
+                console.log('Web Speech API not supported, using API transcription');
+            }
+        }
+
+        // Detect language from text
+        function detectLanguage(text) {
+            if (LANG_PATTERNS.hindi.test(text)) {
+                return 'hindi';
+            } else if (LANG_PATTERNS.gujarati.test(text)) {
+                return 'gujarati';
+            }
+            return 'english';
+        }
+
+        // MediaRecorder for API-based transcription
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let audioStream = null;
+
+        // Toggle voice input - uses API transcription for accuracy
+        async function toggleVoiceInput() {
+            if (isRecording) {
+                // Stop recording
+                stopRecording();
+            } else {
+                // Start recording
+                await startRecording();
+            }
+        }
+
+        // Start audio recording
+        async function startRecording() {
+            try {
+                audioStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        channelCount: 1,
+                        sampleRate: 16000,
+                        echoCancellation: true,
+                        noiseSuppression: true
+                    }
+                });
+
+                audioChunks = [];
+
+                // Try different mime types for compatibility
+                let mimeType = 'audio/webm;codecs=opus';
+                if (!MediaRecorder.isTypeSupported(mimeType)) {
+                    mimeType = 'audio/webm';
+                }
+                if (!MediaRecorder.isTypeSupported(mimeType)) {
+                    mimeType = 'audio/mp4';
+                }
+                if (!MediaRecorder.isTypeSupported(mimeType)) {
+                    mimeType = '';
+                }
+
+                const options = mimeType ? { mimeType } : {};
+                mediaRecorder = new MediaRecorder(audioStream, options);
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+                };
+
+                mediaRecorder.onstop = async () => {
+                    isRecording = false;
+                    voiceBtn.classList.remove('recording');
+                    voiceStatus.classList.remove('active');
+
+                    // Stop audio stream
+                    if (audioStream) {
+                        audioStream.getTracks().forEach(track => track.stop());
+                        audioStream = null;
+                    }
+
+                    if (audioChunks.length > 0) {
+                        voiceStatusText.textContent = 'Processing speech...';
+                        voiceStatus.classList.add('active');
+
+                        // Create blob and send to API
+                        const audioBlob = new Blob(audioChunks, { type: mimeType || 'audio/webm' });
+                        await transcribeAudioWithAPI(audioBlob);
+
+                        voiceStatus.classList.remove('active');
+                    }
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                voiceBtn.classList.add('recording');
+                voiceStatus.classList.add('active');
+                voiceStatusText.textContent = '🎤 Listening... Click again to stop';
+
+            } catch (error) {
+                console.error('Failed to start recording:', error);
+                if (error.name === 'NotAllowedError') {
+                    showToast('Microphone access denied. Please allow microphone access.');
+                } else {
+                    showToast('Failed to access microphone');
+                }
+            }
+        }
+
+        // Stop recording
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+        }
+
+        // Transcribe audio using OpenAI Whisper API
+        async function transcribeAudioWithAPI(audioBlob) {
+            try {
+                const formData = new FormData();
+                formData.append('audio', audioBlob, 'recording.webm');
+
+                // Only send language hint if not auto-detect
+                const selectedLang = languageSelect.value;
+                if (selectedLang !== 'auto') {
+                    formData.append('language', selectedLang);
+                }
+
+                const response = await fetch(`${API_BASE}/api/transcribe`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.detail || 'Transcription failed');
+                }
+
+                const result = await response.json();
+
+                if (result.success && result.text) {
+                    questionInput.value = result.text;
+
+                    // Update detected language badge
+                    if (result.language) {
+                        const langName = result.language.charAt(0).toUpperCase() + result.language.slice(1);
+                        detectedLangBadge.style.display = 'inline-block';
+                        detectedLangBadge.textContent = `✓ ${langName}`;
+
+                        // Auto-set language if it was auto-detect
+                        if (languageSelect.value === 'auto') {
+                            currentLanguage = result.language;
+                        }
+                    }
+
+                    showToast('Speech recognized successfully!');
+
+                    // Auto-submit after short delay
+                    setTimeout(() => submitQuery(), 500);
+                } else {
+                    showToast('Could not understand speech. Try again.');
+                }
+
+            } catch (error) {
+                console.error('Transcription error:', error);
+
+                // Fallback to browser recognition if API fails
+                if (recognition) {
+                    showToast('API unavailable. Using browser recognition...');
+                    fallbackToBrowserRecognition();
+                } else {
+                    showToast(`Transcription failed: ${error.message}`);
+                }
+            }
+        }
+
+        // Fallback to browser speech recognition
+        function fallbackToBrowserRecognition() {
+            if (!recognition) {
+                showToast('Speech recognition not available');
+                return;
+            }
+
+            const selectedLang = languageSelect.value;
+            recognition.lang = selectedLang === 'auto' ? 'en-IN' : (SPEECH_LANG_CODES[selectedLang] || 'en-IN');
+
+            try {
+                recognition.start();
+            } catch (e) {
+                console.error('Failed to start browser recognition:', e);
+            }
+        }
+
+        // Get language name
+        function getLanguageName(code) {
+            const names = {
+                'en-IN': 'English',
+                'hi-IN': 'Hindi',
+                'gu-IN': 'Gujarati'
+            };
+            return names[code] || 'English';
+        }
+
+        // Get language name
+        function getLanguageName(code) {
+            const names = {
+                'en-IN': 'English',
+                'hi-IN': 'Hindi',
+                'gu-IN': 'Gujarati'
+            };
+            return names[code] || 'English';
+        }
+
+        // Speak answer using Text-to-Speech
+        function speakAnswer() {
+            if (!currentAnswer) {
+                showToast('No answer to speak');
+                return;
+            }
+
+            if (synthesis.speaking) {
+                synthesis.cancel();
+            }
+
+            const utterance = new SpeechSynthesisUtterance(currentAnswer);
+
+            // Set language based on current response language
+            utterance.lang = SPEECH_LANG_CODES[currentLanguage] || 'en-IN';
+
+            // Try to find a voice for the language
+            const voices = synthesis.getVoices();
+            const langCode = SPEECH_LANG_CODES[currentLanguage];
+            const voice = voices.find(v => v.lang.startsWith(langCode?.split('-')[0])) || voices[0];
+            if (voice) {
+                utterance.voice = voice;
+            }
+
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                speakBtn.classList.add('speaking');
+                speakBtn.innerHTML = '🔊 Speaking...';
+                stopSpeakBtn.style.display = 'flex';
+            };
+
+            utterance.onend = () => {
+                isSpeaking = false;
+                speakBtn.classList.remove('speaking');
+                speakBtn.innerHTML = '🔊 Listen';
+                stopSpeakBtn.style.display = 'none';
+            };
+
+            utterance.onerror = (e) => {
+                console.error('Speech error:', e);
+                isSpeaking = false;
+                speakBtn.classList.remove('speaking');
+                speakBtn.innerHTML = '🔊 Listen';
+                stopSpeakBtn.style.display = 'none';
+            };
+
+            synthesis.speak(utterance);
+        }
+
+        // Stop speaking
+        function stopSpeaking() {
+            if (synthesis.speaking) {
+                synthesis.cancel();
+                isSpeaking = false;
+                speakBtn.classList.remove('speaking');
+                speakBtn.innerHTML = '🔊 Listen';
+                stopSpeakBtn.style.display = 'none';
+            }
+        }
+
+        // Toggle summarize
+        function toggleSummarize() {
+            summarizeMode = !summarizeMode;
+            summarizeToggle.classList.toggle('active', summarizeMode);
+        }
+
+        // Check system status
+        async function checkStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/api/stats`);
+                const data = await response.json();
+
+                if (data.status === 'ready') {
+                    statusIndicator.classList.add('ready');
+                    statusText.textContent = `Ready • ${data.total_documents.toLocaleString()} docs`;
+                } else {
+                    statusText.textContent = 'Building index...';
+                    await buildIndex();
+                }
+            } catch (error) {
+                statusText.textContent = 'API offline';
+            }
+        }
+
+        // Build index
+        async function buildIndex() {
+            try {
+                const response = await fetch(`${API_BASE}/api/build-index`, { method: 'POST' });
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    statusIndicator.classList.add('ready');
+                    statusText.textContent = `Ready • ${data.total_documents.toLocaleString()} docs`;
+                }
+            } catch (error) {
+                statusText.textContent = 'Index failed';
+            }
+        }
+
+        // Ask a question
+        async function askQuestion(question, actFilterValue = '') {
+            if (isLoading) return;
+
+            questionInput.value = question;
+            if (actFilterValue) {
+                actFilter.value = actFilterValue;
+            }
+
+            await submitQuery();
+        }
+
+        // Filter by act
+        function filterByAct(act) {
+            actFilter.value = act;
+            questionInput.focus();
+        }
+
+        // Submit query
+        async function submitQuery(forceSummarize = null) {
+            const question = questionInput.value.trim();
+            if (!question) return;
+
+            // Stop any ongoing speech
+            stopSpeaking();
+
+            isLoading = true;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Thinking...</span>';
+
+            // Detect language from input if auto-detect is selected
+            let language = languageSelect.value;
+            if (language === 'auto') {
+                language = detectLanguage(question);
+                detectedLangBadge.style.display = 'inline-block';
+                detectedLangBadge.textContent = `Detected: ${language.charAt(0).toUpperCase() + language.slice(1)}`;
+            } else {
+                detectedLangBadge.style.display = 'none';
+            }
+
+            const shouldSummarize = forceSummarize !== null ? forceSummarize : summarizeMode;
+
+            // Show results section with loading
+            resultsSection.classList.add('active');
+            answerContent.innerHTML = `
+                <div class="loading-state">
+                    <div class="loader"></div>
+                    <p class="loading-text">Searching legal provisions and generating response in ${language}...</p>
+                </div>
+            `;
+            sourcesGrid.innerHTML = '';
+
+            try {
+                // Build headers with auth token if available
+                const headers = {
+                    'Content-Type': 'application/json'
+                };
+                if (authToken) {
+                    headers['Authorization'] = `Bearer ${authToken}`;
+                }
+
+                const response = await fetch(`${API_BASE}/api/query`, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify({
+                        question: question,
+                        act_filter: actFilter.value || null,
+                        n_results: 5,
+                        language: language,
+                        summarize: shouldSummarize
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Query failed');
+                }
+
+                const data = await response.json();
+
+                // Store for later use
+                currentAnswer = data.answer;
+                currentQuestion = question;
+                currentSources = data.sources;
+                currentLanguage = language;
+                currentSummarized = shouldSummarize;
+
+                // Update language badge
+                const langNames = { english: 'English', hindi: 'हिंदी', gujarati: 'ગુજરાતી' };
+                languageBadge.textContent = langNames[language] || 'English';
+                if (shouldSummarize) {
+                    languageBadge.textContent += ' • Summary';
+                }
+
+                // Display answer
+                answerContent.innerHTML = formatAnswer(data.answer);
+
+                // Display sources
+                displaySources(data.sources);
+
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                // Refresh sidebar history after new query
+                if (authToken) loadSidebarHistory();
+
+            } catch (error) {
+                console.error('Error:', error);
+                answerContent.innerHTML = `
+                    <p style="color: var(--error);">
+                        ❌ Failed to get response. Please make sure the server is running.
+                    </p>
+                `;
+            } finally {
+                isLoading = false;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `
+                    <span>Ask</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                `;
+            }
+        }
+
+        // Summarize current answer
+        async function summarizeAnswer() {
+            if (!currentQuestion || isLoading) return;
+            await submitQuery(true);
+        }
+
+        // Format answer
+        function formatAnswer(text) {
+            let formatted = text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/Section\s+(\d+[A-Z]?)/gi, '<strong>Section $1</strong>')
+                .split('\n\n').map(p => `<p>${p}</p>`).join('')
+                .replace(/<p>(.*?)<\/p>/g, (match, content) => {
+                    return `<p>${content.replace(/\n/g, '<br>')}</p>`;
+                });
+
+            return formatted;
+        }
+
+        // Display sources
+        function displaySources(sources) {
+            if (!sources || sources.length === 0) {
+                sourcesGrid.innerHTML = '<p style="color: var(--text-muted);">No sources found.</p>';
+                return;
+            }
+
+            // Calculate normalized percentages
+            // ChromaDB returns distance (0 = perfect match, higher = less similar)
+            // Typical range is 0-2, we convert to percentage where 100% = perfect match
+            const processedSources = sources.map(source => {
+                const distance = Math.abs(source.relevance_score || 0);
+                // Convert distance to percentage (assuming max distance ~2)
+                // Score of 0 = 100%, Score of 1 = 50%, Score of 2 = 0%
+                let percentage = Math.max(0, Math.min(100, (1 - distance / 2) * 100));
+                // Round to nearest integer
+                percentage = Math.round(percentage);
+                return { ...source, percentage };
+            });
+
+            // Sort by percentage descending (highest first)
+            const sortedSources = processedSources.sort((a, b) => b.percentage - a.percentage);
+
+            sourcesGrid.innerHTML = sortedSources.map(source => {
+                const actName = source.act || source.act_full_name || 'Unknown';
+                const sectionNum = source.section || 'N/A';
+                const sectionTitle = source.section_title || '';
+                const percentage = source.percentage;
+
+                return `
+                    <div class="source-card">
+                        <span class="source-act">${actName}</span>
+                        <div class="source-section">Section ${sectionNum}</div>
+                        ${sectionTitle ? `<div class="source-title">${sectionTitle}</div>` : ''}
+                        <div class="source-relevance">
+                            Relevance: ${percentage}%
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Copy answer
+        async function copyAnswer() {
+            if (currentAnswer) {
+                try {
+                    await navigator.clipboard.writeText(currentAnswer);
+                    showToast('Copied to clipboard!');
+                } catch (err) {
+                    console.error('Failed to copy:', err);
+                }
+            }
+        }
+
+        // Download PDF
+        async function downloadPDF() {
+            if (!currentAnswer || !currentQuestion) {
+                showToast('No answer to download');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/generate-pdf`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        question: currentQuestion,
+                        answer: currentAnswer,
+                        sources: currentSources,
+                        language: currentLanguage,
+                        summarized: currentSummarized
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('PDF generation failed');
+                }
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `legal_opinion_${currentLanguage}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+
+                showToast('PDF downloaded!');
+            } catch (error) {
+                console.error('PDF error:', error);
+                showToast('PDF download failed');
+            }
+        }
+
+        // Show toast
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 60px;
+                right: 1rem;
+                padding: 0.75rem 1.25rem;
+                background: var(--gold);
+                color: var(--primary-dark);
+                border-radius: 0.5rem;
+                font-size: 0.875rem;
+                font-weight: 500;
+                z-index: 1000;
+                animation: fadeIn 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        // Event Listeners
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitQuery();
+        });
+
+        questionInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                submitQuery();
+            }
+        });
+
+        // Language select change
+        languageSelect.addEventListener('change', () => {
+            if (languageSelect.value !== 'auto') {
+                detectedLangBadge.style.display = 'none';
+            }
+        });
+
+        // Load voices for TTS
+        if (synthesis) {
+            synthesis.onvoiceschanged = () => {
+                console.log('Voices loaded:', synthesis.getVoices().length);
+            };
+        }
+
+        // ============ Authentication Functions ============
+
+        // Check authentication status — redirect to login if not authenticated
+        function checkAuthStatus() {
+            authToken = localStorage.getItem('auth_token');
+            const storedUser = localStorage.getItem('user');
+
+            if (authToken && storedUser) {
+                try {
+                    currentUser = JSON.parse(storedUser);
+                    updateAuthUI(true);
+
+                    // Verify token is still valid
+                    fetch('/api/auth/verify', {
+                        headers: {
+                            'Authorization': `Bearer ${authToken}`
+                        }
+                    })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (!data.valid) {
+                                // Token expired — redirect to login
+                                localStorage.removeItem('auth_token');
+                                localStorage.removeItem('user');
+                                window.location.href = '/login';
+                            }
+                        })
+                        .catch(() => {
+                            // Server error, keep user logged in
+                        });
+                } catch (e) {
+                    localStorage.removeItem('auth_token');
+                    localStorage.removeItem('user');
+                    window.location.href = '/login';
+                }
+            } else {
+                // Not authenticated — redirect to login page
+                window.location.href = '/login';
+                return;
+            }
+        }
+
+        // Update auth UI based on login state
+        function updateAuthUI(isLoggedIn) {
+            const authGuest = document.getElementById('authGuest');
+            const authLoggedIn = document.getElementById('authLoggedIn');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+            const historySection = document.getElementById('historySection');
+
+            if (isLoggedIn && currentUser) {
+                authGuest.style.display = 'none';
+                authLoggedIn.style.display = 'flex';
+
+                // Set user details
+                const name = currentUser.full_name || currentUser.email || 'User';
+                userName.textContent = name;
+                userAvatar.textContent = name.charAt(0).toUpperCase();
+
+                // Show history section and load history
+                historySection.style.display = 'block';
+                loadHistory();
+                loadSidebarHistory();
+
+                // Update sidebar user info
+                document.getElementById('sidebarUserName').textContent = name;
+                document.getElementById('sidebarAvatar').textContent = name.charAt(0).toUpperCase();
+                document.getElementById('sidebarUserEmail').textContent = currentUser.email || '';
+            } else {
+                authGuest.style.display = 'block';
+                authLoggedIn.style.display = 'none';
+                historySection.style.display = 'none';
+            }
+        }
+
+        // Load user query history from API
+        async function loadHistory() {
+            const historyGrid = document.getElementById('historyGrid');
+            const historyLoading = document.getElementById('historyLoading');
+            const historyEmpty = document.getElementById('historyEmpty');
+
+            if (!authToken) return;
+
+            historyGrid.innerHTML = '';
+            historyLoading.style.display = 'flex';
+            historyEmpty.style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/user/history?limit=20`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (!response.ok) throw new Error('Failed to load history');
+
+                const data = await response.json();
+                historyLoading.style.display = 'none';
+
+                if (!data.history || data.history.length === 0) {
+                    historyEmpty.style.display = 'flex';
+                    return;
+                }
+
+                historyGrid.innerHTML = data.history.map(item => {
+                    const date = item.created_at ? new Date(item.created_at).toLocaleString() : '';
+                    const lang = item.language ? item.language.charAt(0).toUpperCase() + item.language.slice(1) : '';
+                    const act = item.act_filter ? item.act_filter.toUpperCase() : 'All Acts';
+                    const shortAnswer = item.answer ? item.answer.substring(0, 120) + (item.answer.length > 120 ? '...' : '') : '';
+                    return `
+                        <div class="history-item" onclick="reaskFromHistory('${item.question.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')">
+                            <div class="history-question">${item.question}</div>
+                            <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.5rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${shortAnswer}</div>
+                            <div class="history-meta">
+                                <span>📅 ${date}</span>
+                                <span>🌐 ${lang}</span>
+                                <span>📖 ${act}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error('Failed to load history:', error);
+                historyLoading.style.display = 'none';
+                historyGrid.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:1rem;">Failed to load history.</p>';
+            }
+        }
+
+        // Re-ask a question from history
+        function reaskFromHistory(question) {
+            questionInput.value = question;
+            // Close sidebar on mobile
+            const sidebar = document.getElementById('historySidebar');
+            if (sidebar.classList.contains('open')) toggleSidebar();
+            questionInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            submitQuery();
+        }
+
+        // ============ Sidebar Functions ============
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('historySidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        async function loadSidebarHistory() {
+            const container = document.getElementById('sidebarHistoryContent');
+            const loading = document.getElementById('sidebarLoading');
+            const empty = document.getElementById('sidebarEmpty');
+
+            if (!authToken) return;
+
+            // Clear previous items (keep loading/empty divs)
+            container.querySelectorAll('.sidebar-history-item').forEach(el => el.remove());
+            loading.style.display = 'block';
+            empty.style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/user/history?limit=30`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                if (!response.ok) throw new Error('Failed');
+                const data = await response.json();
+                loading.style.display = 'none';
+
+                if (!data.history || data.history.length === 0) {
+                    empty.style.display = 'block';
+                    return;
+                }
+
+                data.history.forEach(item => {
+                    const date = item.created_at ? new Date(item.created_at).toLocaleDateString() : '';
+                    const lang = item.language ? item.language.charAt(0).toUpperCase() + item.language.slice(1) : '';
+                    const div = document.createElement('div');
+                    div.className = 'sidebar-history-item';
+                    div.onclick = () => reaskFromHistory(item.question);
+                    div.innerHTML = `
+                        <div class="hist-question">${item.question}</div>
+                        <div class="hist-meta">
+                            <span>${date}</span>
+                            <span>${lang}</span>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (e) {
+                loading.style.display = 'none';
+                empty.style.display = 'block';
+                empty.textContent = 'Failed to load history';
+            }
+        }
+
+        // Handle logout
+        function handleLogout(silent = false) {
+            const token = localStorage.getItem('auth_token');
+
+            if (token && !silent) {
+                // Call logout API
+                fetch('/api/auth/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                }).catch(() => { });
+            }
+
+            // Clear local storage
+            localStorage.removeItem('auth_token');
+            localStorage.removeItem('user');
+
+            authToken = null;
+            currentUser = null;
+
+            // Redirect to login page
+            window.location.href = '/login';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuthStatus();
+            checkStatus();
+            initSpeechRecognition();
+            questionInput.focus();
+
+            // Preload voices
+            if (synthesis) {
+                synthesis.getVoices();
+            }
+
+            // PDF drop zone setup
+            const dropZone = document.getElementById('pdfDropZone');
+            if (dropZone) {
+                dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+                dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('dragover'); });
+                dropZone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dropZone.classList.remove('dragover');
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0 && files[0].type === 'application/pdf') {
+                        handlePdfFileSelect(files[0]);
+                    } else { showToast('Please drop a PDF file.'); }
+                });
+                dropZone.addEventListener('click', () => document.getElementById('pdfFileInput').click());
+            }
+        });
+
+        // ═══════════════════════════════════════
+        //  PDF UPLOAD FUNCTIONALITY
+        // ═══════════════════════════════════════
+
+        let selectedPdfFile = null;
+
+        function openPdfModal() {
+            document.getElementById('pdfOverlay').classList.add('active');
+            // Reset state
+            selectedPdfFile = null;
+            document.getElementById('pdfFileInfo').classList.remove('show');
+            document.getElementById('pdfQuestionInput').value = '';
+            document.getElementById('pdfResultArea').classList.remove('show');
+            document.getElementById('pdfProgress').classList.remove('show');
+            document.getElementById('pdfSubmitBtn').disabled = false;
+            document.getElementById('pdfSubmitBtn').textContent = 'Upload & Process';
+        }
+
+        function closePdfModal() {
+            document.getElementById('pdfOverlay').classList.remove('active');
+            selectedPdfFile = null;
+        }
+
+        function handlePdfFileSelect(file) {
+            if (!file || file.type !== 'application/pdf') {
+                showToast('Please select a valid PDF file.');
+                return;
+            }
+            if (file.size > 50 * 1024 * 1024) {
+                showToast('File size exceeds 50MB limit.');
+                return;
+            }
+            selectedPdfFile = file;
+            const info = document.getElementById('pdfFileInfo');
+            info.querySelector('.file-name').textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+            info.classList.add('show');
+        }
+
+        function removePdfFile() {
+            selectedPdfFile = null;
+            document.getElementById('pdfFileInfo').classList.remove('show');
+            document.getElementById('pdfFileInput').value = '';
+        }
+
+        function onPdfFileChange(input) {
+            if (input.files.length > 0) {
+                handlePdfFileSelect(input.files[0]);
+            }
+        }
+
+        async function submitPdfUpload() {
+            if (!selectedPdfFile) {
+                showToast('Please select a PDF file first.');
+                return;
+            }
+
+            const question = document.getElementById('pdfQuestionInput').value.trim();
+            const btn = document.getElementById('pdfSubmitBtn');
+            const progress = document.getElementById('pdfProgress');
+            const progressText = document.getElementById('pdfProgressText');
+            const resultArea = document.getElementById('pdfResultArea');
+
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+            progress.classList.add('show');
+            resultArea.classList.remove('show');
+            progressText.textContent = 'Extracting text from PDF...';
+
+            try {
+                const formData = new FormData();
+                formData.append('pdf', selectedPdfFile);
+                if (question) {
+                    formData.append('question', question);
+                }
+
+                const headers = {};
+                if (authToken) {
+                    headers['Authorization'] = 'Bearer ' + authToken;
+                }
+
+                progressText.textContent = 'Analyzing legal sections & building index...';
+
+                const response = await fetch(API_BASE + '/api/upload-pdf' + (question ? '?question=' + encodeURIComponent(question) : ''), {
+                    method: 'POST',
+                    headers: headers,
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const err = await response.json().catch(() => ({}));
+                    throw new Error(err.detail || 'Upload failed');
+                }
+
+                const data = await response.json();
+                progress.classList.remove('show');
+
+                // Display results
+                resultArea.classList.add('show');
+                const proc = data.processing || {};
+
+                let html = '<h3>📘 ' + (proc.act_name || 'Document') + (proc.year ? ' (' + proc.year + ')' : '') + '</h3>';
+                html += '<p><strong>Sections found:</strong> ' + (proc.sections_found || 0) + ' &nbsp;|&nbsp; <strong>Indexed:</strong> ' + (proc.sections_indexed || 0) + '</p>';
+
+                if (data.answer) {
+                    // Question was answered
+                    html += '<hr style="border-color:var(--glass-border);margin:0.75rem 0;">';
+                    html += '<h3>💬 Answer</h3>';
+                    html += '<div>' + formatAnswer(data.answer) + '</div>';
+
+                    // Also show in main results area
+                    currentAnswer = data.answer;
+                    currentQuestion = question;
+                    currentSources = data.sources || [];
+                    resultsSection.classList.add('active');
+                    answerContent.innerHTML = formatAnswer(data.answer);
+                    displaySources(data.sources || []);
+                } else if (data.analysis) {
+                    // No question — show analysis
+                    const analysis = data.analysis;
+                    html += '<hr style="border-color:var(--glass-border);margin:0.75rem 0;">';
+                    html += '<h3>📊 Document Analysis</h3>';
+                    html += '<div>' + formatAnswer(analysis.analysis || '') + '</div>';
+
+                    // Also show in main area
+                    resultsSection.classList.add('active');
+                    answerContent.innerHTML = formatAnswer(analysis.analysis || 'Document processed. Ask a question about it!');
+                    sourcesGrid.innerHTML = '';
+                }
+
+                // Show sections preview
+                if (data.sections_preview && data.sections_preview.length > 0) {
+                    html += '<hr style="border-color:var(--glass-border);margin:0.75rem 0;">';
+                    html += '<h3>📑 Sections Preview</h3><ul>';
+                    data.sections_preview.slice(0, 8).forEach(s => {
+                        html += '<li><strong>Section ' + s.section + ':</strong> ' + s.section_title + '</li>';
+                    });
+                    if (data.sections_preview.length > 8) {
+                        html += '<li>... and ' + (data.sections_preview.length - 8) + ' more</li>';
+                    }
+                    html += '</ul>';
+                }
+
+                resultArea.innerHTML = html;
+                showToast('PDF processed successfully! ' + (proc.sections_found || 0) + ' sections indexed.');
+
+                // Refresh status
+                checkStatus();
+                if (authToken) loadSidebarHistory();
+
+            } catch (error) {
+                console.error('PDF upload error:', error);
+                progress.classList.remove('show');
+                showToast('Error: ' + error.message);
+                resultArea.classList.add('show');
+                resultArea.innerHTML = '<p style="color:var(--error);">❌ ' + error.message + '</p>';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Upload & Process';
+            }
+        }
+    </script>
+
+    <!-- PDF Upload Modal Overlay -->
+    <div class="pdf-overlay" id="pdfOverlay">
+        <div class="pdf-modal">
+            <div class="pdf-modal-header">
+                <h2>📄 Upload Legal PDF</h2>
+                <button class="pdf-close-btn" onclick="closePdfModal()">&times;</button>
+            </div>
+
+            <div class="pdf-drop-zone" id="pdfDropZone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="12" y1="18" x2="12" y2="12"/>
+                    <line x1="9" y1="15" x2="12" y2="12"/>
+                    <line x1="15" y1="15" x2="12" y2="12"/>
+                </svg>
+                <p><strong>Drag & drop your PDF here</strong></p>
+                <p>or <span class="browse-link">browse files</span></p>
+                <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Supports Indian legal acts, judgments, notifications (max 50MB)</p>
+            </div>
+            <input type="file" id="pdfFileInput" accept=".pdf" style="display:none" onchange="onPdfFileChange(this)">
+
+            <div class="pdf-file-info" id="pdfFileInfo">
+                <span>📄</span>
+                <span class="file-name"></span>
+                <button class="file-remove" onclick="removePdfFile()" title="Remove">&times;</button>
+            </div>
+
+            <input type="text" class="pdf-question-input" id="pdfQuestionInput"
+                   placeholder="Ask a question about this PDF (optional — leave empty for auto-analysis)">
+
+            <div class="pdf-progress" id="pdfProgress">
+                <div class="spinner"></div>
+                <span id="pdfProgressText">Processing document...</span>
+            </div>
+
+            <button class="pdf-submit-btn" id="pdfSubmitBtn" onclick="submitPdfUpload()">Upload & Process</button>
+
+            <div class="pdf-result-area" id="pdfResultArea"></div>
+        </div>
+    </div>
+</body>
+
+</html>
